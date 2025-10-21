@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # Global timeout configuration
+          httpclient:
+            response-timeout: 60s
+
+          # Route definitions
+          routes:
+            - id: user-service-route
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/users/**
+              filters:
+                - Authentication
+
+            - id: trip-service-route
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/trips/**
+              filters:
+                - Authentication
+
+            - id: ai-planner-route
+              uri: http://localhost:8000
+              predicates:
+                - Path=/api/ai/**
+
+jwt:
+  secret: CGveGnYcSI9h84oDQGm+hA8nkfVA+7NYcRHFIVl/yog=
